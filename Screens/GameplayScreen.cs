@@ -61,8 +61,8 @@ namespace SoManyPixels.Reindeer_Roundup.Screens
             CreateFriendlyBulletPool();
             playerOneBulletManager = new BulletManager(ReindeerRoundupWorld, "FriendlyBullets", groupManager);
 
-            CreatePlayerEntity("PlayerOne", 80, 260, 0, PlayerThumbstick.Left);
-            CreatePlayerEntity("PlayerTwo", 80, 660, 0, PlayerThumbstick.Right);
+            CreatePlayerEntity(1, "PlayerOne", "RedSmiley", 80, 260, 0, PlayerThumbstick.Left, A2DColor.Red);
+            CreatePlayerEntity(2, "PlayerTwo", "GreenSmiley", 80, 660, 0, PlayerThumbstick.Right, new A2DColor(20, 140, 60, 255));
 
             enemyBulletEntityId = ReindeerRoundupWorld.CreateEntity("EnemyBullet1");
             ReindeerRoundupWorld.ComponentFactory.CreateTransformComponent(enemyBulletEntityId, 0, 0, -3, 0, 0);
@@ -165,15 +165,15 @@ namespace SoManyPixels.Reindeer_Roundup.Screens
             ReindeerRoundupWorld.ComponentFactory.CreateBoundingBoxComponent(rightWallEntityId, "BoundingBox", 0, 0, 10, ScreenHeight, CollisionKinds.Wall);
             ReindeerRoundupWorld.Start(rightWallEntityId);
 
-            int extraWallEntityId = ReindeerRoundupWorld.CreateEntity("ExtraWall");
-            ReindeerRoundupWorld.ComponentFactory.CreateTransformComponent(extraWallEntityId, 0, 0, 0);
-            ReindeerRoundupWorld.ComponentFactory.CreateBoundingBoxComponent(extraWallEntityId, "BoundingBox", 1440, 100, 10, ScreenHeight - 200, CollisionKinds.Wall);
-            ReindeerRoundupWorld.Start(extraWallEntityId);
+            // int extraWallEntityId = ReindeerRoundupWorld.CreateEntity("ExtraWall");
+            // ReindeerRoundupWorld.ComponentFactory.CreateTransformComponent(extraWallEntityId, 0, 0, 0);
+            // ReindeerRoundupWorld.ComponentFactory.CreateBoundingBoxComponent(extraWallEntityId, "BoundingBox", 1440, 100, 10, ScreenHeight - 200, CollisionKinds.Wall);
+            // ReindeerRoundupWorld.Start(extraWallEntityId);
 
-            int extraWallEntityId2 = ReindeerRoundupWorld.CreateEntity("ExtraWall2");
-            ReindeerRoundupWorld.ComponentFactory.CreateTransformComponent(extraWallEntityId2, 0, 0, 0);
-            ReindeerRoundupWorld.ComponentFactory.CreateBoundingBoxComponent(extraWallEntityId2, "BoundingBox", 480, 100, 10, ScreenHeight - 200, CollisionKinds.Wall);
-            ReindeerRoundupWorld.Start(extraWallEntityId2);
+            // int extraWallEntityId2 = ReindeerRoundupWorld.CreateEntity("ExtraWall2");
+            // ReindeerRoundupWorld.ComponentFactory.CreateTransformComponent(extraWallEntityId2, 0, 0, 0);
+            // ReindeerRoundupWorld.ComponentFactory.CreateBoundingBoxComponent(extraWallEntityId2, "BoundingBox", 480, 100, 10, ScreenHeight - 200, CollisionKinds.Wall);
+            // ReindeerRoundupWorld.Start(extraWallEntityId2);
         }
 
         private void RegisterCollisionKindPairRules()
@@ -203,19 +203,20 @@ namespace SoManyPixels.Reindeer_Roundup.Screens
             return ((long)lowKind << 32) | (uint)highKind;
         }
 
-        void CreatePlayerEntity(string name, int x, int y, int gamePadSlot, PlayerThumbstick thumbstick)
+        int CreatePlayerEntity(int playerNumber, string name, string textureName, int x, int y, int gamePadSlot, PlayerThumbstick thumbstick, A2DColor? color = null)
         {
             int id = ReindeerRoundupWorld.CreateEntity(name);
             ReindeerRoundupWorld.ComponentFactory.CreateTransformComponent(id, x, y, 0, 0, 10);
-            ReindeerRoundupWorld.ComponentFactory.CreateSpriteComponent(id, "Killer Daisy", 104, 96);
-            ReindeerRoundupWorld.ComponentFactory.CreateBoundingBoxComponent(id, "BoundingBoxLeft", 0, 16, 52, 64, CollisionKinds.Player);
-            ReindeerRoundupWorld.ComponentFactory.CreateBoundingBoxComponent(id, "BoundingBoxTop", 16, 0, 72, 16, CollisionKinds.Player);
-            ReindeerRoundupWorld.ComponentFactory.CreateBoundingBoxComponent(id, "BoundingBoxRight", 52, 16, 52, 64, CollisionKinds.Player);
-            ReindeerRoundupWorld.ComponentFactory.CreateBoundingBoxComponent(id, "BoundingBoxBottom", 16, 60, 72, 36, CollisionKinds.Player);
+            ReindeerRoundupWorld.ComponentFactory.CreateSpriteComponent(id, textureName, 64, 64, color ?? A2DColor.White);
+            ReindeerRoundupWorld.ComponentFactory.CreateBoundingBoxComponent(id, "BoundingBoxLeft", 0, 11, 32, 41, CollisionKinds.Player);
+            ReindeerRoundupWorld.ComponentFactory.CreateBoundingBoxComponent(id, "BoundingBoxTop", 10, 0, 44, 11, CollisionKinds.Player);
+            ReindeerRoundupWorld.ComponentFactory.CreateBoundingBoxComponent(id, "BoundingBoxRight", 32, 11, 32, 41, CollisionKinds.Player);
+            ReindeerRoundupWorld.ComponentFactory.CreateBoundingBoxComponent(id, "BoundingBoxBottom", 10, 52, 44, 12, CollisionKinds.Player);
             ReindeerRoundupWorld.ComponentFactory.CreatePlayerStatsComponent(id, 3);
             ReindeerRoundupWorld.AddComponent(id, new WeaponBullet());
-            ReindeerRoundupWorld.AddComponent(id, new PlayerScript(ReindeerRoundupWorld, gamePadSlot, thumbstick));
+            ReindeerRoundupWorld.AddComponent(id, new PlayerScript(ReindeerRoundupWorld, playerNumber, gamePadSlot, thumbstick));
             ReindeerRoundupWorld.Start(id);
+            return id;
         }
 
         void CreateFriendlyBulletPool()

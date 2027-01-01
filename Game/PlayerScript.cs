@@ -28,6 +28,8 @@ namespace SoManyPixels.ReindeerRoundup.Game
         const float Y_DECELERATION = 600.0f;   // px/s^2
         A2DIntVector2 collisionActivatePosition = A2DIntVector2.Zero;
 
+        public int PlayerNumber { get; }
+
         readonly int _gamePadSlot;
         readonly PlayerThumbstick _thumbstick;
         A2DInputSystem _inputSystem;
@@ -41,9 +43,10 @@ namespace SoManyPixels.ReindeerRoundup.Game
 
         // gamePadSlot is 0..3 (controller 1..4). For slot 0, the input system falls back to
         // WASD (left stick) or IJKL (right stick) when no controller is connected.
-        public PlayerScript(A2DEntityWorld world, int gamePadSlot, PlayerThumbstick thumbstick)
+        public PlayerScript(A2DEntityWorld world, int playerNumber, int gamePadSlot, PlayerThumbstick thumbstick)
         {
             _entityWorld = world;
+            PlayerNumber = playerNumber;
             _gamePadSlot = gamePadSlot;
             _thumbstick = thumbstick;
         }
